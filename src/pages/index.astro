@@ -1,0 +1,120 @@
+---
+import { Font, Image, getImage } from "astro:assets";
+import "../styles/global.css";
+import QrCode from "../components/QrCode.astro";
+import academy from "../assets/academy.jpg";
+import icon from "../assets/icon.png";
+
+const google = "https://search.google.com/local/writereview?placeid=ChIJP-YyusWx-DkRhlxN9UuB6yo";
+const others = [
+  { name: "Justdial", action: "Write a Justdial review", url: "https://jsdl.in/DT-996LHDV3RQW_LBQR" },
+  { name: "Facebook", action: "Review us on Facebook", url: "https://www.facebook.com/learncomputeracademy/reviews" },
+];
+const prompts = [
+  "Which course did you take?",
+  "What can you do now that you couldn't do before?",
+  "What happened when you got stuck and asked for help?",
+  "What would you tell a friend who is thinking of joining?",
+];
+
+const title = "Review Learn Computer Academy, Habra";
+const description = "Studied at Learn Computer Academy in Habra? Share your honest review on Google, Justdial or Facebook.";
+const share = await getImage({ src: academy, width: 1052, height: 552, fit: "cover", position: "bottom", format: "jpg" });
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#62b6c9" />
+    <link rel="canonical" href={Astro.site} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={Astro.site} />
+    <meta property="og:image" content={new URL(share.src, Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <Font cssVariable="--font-anek" preload />
+  </head>
+  <body>
+    <main class="mx-auto grid max-w-6xl gap-x-14 gap-y-8 px-5 pt-6 pb-16 lg:grid-cols-[5fr_7fr] lg:pt-12">
+      <header>
+        <a href="https://learncomputer.in/" class="inline-flex items-center gap-3 text-xl leading-tight font-semibold">
+          <Image src={icon} alt="" width={52} height={52} densities={[1, 2]} loading="eager" />
+          Learn Computer Academy
+        </a>
+        <h1 class="mt-6 text-5xl leading-[0.95] font-extrabold tracking-tight text-balance lg:mt-14 lg:text-7xl">
+          How were your classes with us?
+        </h1>
+        <p class="mt-4 max-w-md text-xl leading-snug lg:mt-6">
+          Your honest review helps the next student in Habra decide where to learn.
+        </p>
+      </header>
+
+      <section aria-label="Choose where to leave your review" class="grid content-start gap-4 md:grid-cols-2 lg:row-span-2">
+        <div class="bg-sign p-5 text-white md:col-span-2 md:flex md:items-center md:gap-8 md:p-8">
+          <QrCode url={google} label="QR code for writing a Google review" class="hidden w-52 shrink-0 md:block" />
+          <div class="grow">
+            <h2 class="text-4xl leading-none font-bold md:text-5xl">Google</h2>
+            <p class="mt-2 text-lg leading-snug md:mt-3">If you only have time for one, choose this.</p>
+            <p class="mt-1 hidden text-lg leading-snug md:block">Scan the code with your phone, or write it here.</p>
+            <a
+              href={google}
+              target="_blank"
+              rel="noopener"
+              class="mt-4 block bg-marigold px-5 py-4 text-center text-xl leading-tight font-bold text-sign hover:bg-white active:translate-y-px md:mt-6"
+            >
+              Write a Google review
+            </a>
+          </div>
+        </div>
+
+        {
+          others.map(({ name, action, url }) => (
+            <div class="bg-white md:p-6">
+              <h2 class="hidden text-3xl leading-none font-bold md:block">{name}</h2>
+              <QrCode url={url} label={`QR code for ${name}`} class="mt-3 -ml-2 hidden w-36 md:block" />
+              <a
+                href={url}
+                target="_blank"
+                rel="noopener"
+                class="block border-2 border-sign px-4 py-4 text-center text-lg leading-tight font-bold hover:bg-sign hover:text-white active:translate-y-px md:mt-3"
+              >
+                {action}
+              </a>
+            </div>
+          ))
+        }
+      </section>
+
+      <section class="mt-4 lg:mt-0">
+        <h2 class="text-3xl leading-tight font-bold">Not sure what to write?</h2>
+        <ul class="mt-3 list-disc space-y-1.5 pl-5 text-xl leading-snug">
+          {prompts.map((prompt) => <li>{prompt}</li>)}
+        </ul>
+        <p class="mt-4 max-w-md">Good or bad, say it in your own words. English and Bengali are both fine.</p>
+      </section>
+    </main>
+
+    <Image
+      src={academy}
+      alt="The teal Learn Computer Academy building on Khudiram Basu Road, with its signboard beside the entrance"
+      widths={[480, 800, 1052]}
+      quality={60}
+      sizes="(min-width: 1112px) 1112px, 100vw"
+      class="mx-auto block aspect-[4/3] w-full max-w-[69.5rem] object-cover object-[50%_75%] md:aspect-[2/1]"
+    />
+
+    <footer class="boundary-wall relative -mt-10 px-5 pt-20 pb-10">
+      <address class="mx-auto flex max-w-[69.5rem] flex-col gap-x-12 gap-y-2 font-medium not-italic md:flex-row md:justify-between">
+        <span>Khudiram Basu Road, Saptapalli More, Habra</span>
+        <a href="tel:+918918560266" class="underline underline-offset-4">+91 8918 560 266</a>
+        <a href="https://learncomputer.in/" class="underline underline-offset-4">learncomputer.in</a>
+      </address>
+    </footer>
+  </body>
+</html>

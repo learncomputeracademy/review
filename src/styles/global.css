@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+/* Colours come from the academy building: painted wall, signboard, boundary wall. */
+@theme {
+  --color-wall: #62b6c9;
+  --color-sign: #21175a;
+  --color-brick: #f0808a;
+  --color-plinth: #7a1f3d;
+  --color-marigold: #ff8a1f;
+  --font-sans: var(--font-anek);
+}
+
+@layer base {
+  body {
+    @apply bg-wall text-sign text-lg leading-normal antialiased;
+  }
+
+  a:focus-visible {
+    outline: 3px solid var(--color-sign);
+    outline-offset: 3px;
+  }
+
+  .bg-sign a:focus-visible {
+    outline-color: white;
+  }
+}
+
+/* The grooved boundary wall, with the raised step it has beside the gate. */
+.boundary-wall {
+  border-bottom: 1rem solid var(--color-plinth);
+  background: repeating-linear-gradient(#f0808a 0 1.4rem, #e9747f 1.4rem 1.55rem);
+  clip-path: polygon(0 2.5rem, 62% 2.5rem, 82% 0, 100% 0, 100% 100%, 0 100%);
+}

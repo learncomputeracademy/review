@@ -1,0 +1,8 @@
+---
+import QRCode from "qrcode";
+
+const { url, label, class: className } = Astro.props;
+const svg = await QRCode.toString(url, { type: "svg", margin: 2, errorCorrectionLevel: "M" });
+---
+
+<div class:list={["bg-white", className]} role="img" aria-label={label} set:html={svg} />
