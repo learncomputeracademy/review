@@ -3,6 +3,7 @@ import { Font, Image, getImage } from "astro:assets";
 import "../styles/global.css";
 import QrCode from "../components/QrCode.astro";
 import academy from "../assets/academy.jpg";
+import Mascot from "../components/Mascot.astro";
 import logo from "../assets/logo-light.png";
 
 const google =
@@ -90,7 +91,7 @@ const share = await getImage({
       </button>
     </header>
     <main>
-      <img class="mascot" src="/star.svg" alt="" width="300" height="160" />
+      <Mascot />
       <h1>
         <span lang="en">
           How was your <em>experience?</em>

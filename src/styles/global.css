@@ -355,3 +355,72 @@ html[lang="bn"] em:after {
     margin: 0;
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .mascot .star {
+    animation: mascot-bounce 6s ease-in-out infinite;
+  }
+  .mascot .hand {
+    transform-origin: 230px 48px;
+    animation: mascot-wave 6s ease-in-out infinite;
+  }
+  .mascot .eyes {
+    transform-origin: 150px 66px;
+    animation: mascot-blink 6s ease-in-out infinite;
+  }
+  .mascot .sparkles {
+    animation: mascot-shimmer 6s ease-in-out infinite;
+  }
+}
+@keyframes mascot-bounce {
+  0%,
+  24%,
+  100% {
+    transform: translateY(0);
+  }
+  4%,
+  18% {
+    transform: translateY(2px);
+  }
+  10% {
+    transform: translateY(-5px);
+  }
+}
+@keyframes mascot-wave {
+  0%,
+  27%,
+  100% {
+    transform: rotate(0);
+  }
+  5%,
+  16% {
+    transform: rotate(-19deg);
+  }
+  10%,
+  21% {
+    transform: rotate(17deg);
+  }
+}
+@keyframes mascot-blink {
+  0%,
+  39%,
+  42%,
+  100% {
+    transform: scaleY(1);
+  }
+  40.5% {
+    transform: scaleY(0.12);
+  }
+}
+@keyframes mascot-shimmer {
+  0%,
+  10%,
+  21%,
+  100% {
+    opacity: 1;
+  }
+  5%,
+  16% {
+    opacity: 0.45;
+  }
+}
