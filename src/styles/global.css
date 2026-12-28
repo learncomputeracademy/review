@@ -1,33 +1,357 @@
-@import "tailwindcss";
+﻿@import "tailwindcss";
 
-/* Colours come from the academy building: painted wall, signboard, boundary wall. */
-@theme {
-  --color-wall: #62b6c9;
-  --color-sign: #21175a;
-  --color-brick: #f0808a;
-  --color-plinth: #7a1f3d;
-  --color-marigold: #ff8a1f;
-  --font-sans: var(--font-anek);
+:root {
+  font-family: var(--font-anek), sans-serif;
+  color: #251f1b;
+  background: #fffaf2;
 }
-
-@layer base {
-  body {
-    @apply bg-wall text-sign text-lg leading-normal antialiased;
+html[lang="en"] main [lang="bn"],
+html[lang="bn"] main [lang="en"],
+html[lang="en"] header [lang="en"],
+html[lang="bn"] header [lang="bn"] {
+  display: none;
+}
+body {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  padding: 0 5%;
+  position: relative;
+}
+body:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(#e6d6be 1px, transparent 1.3px) center top/19px
+    19px;
+  mask-image: radial-gradient(
+    ellipse 54% 340px at 50% 180px,
+    black,
+    transparent
+  );
+}
+header,
+footer,
+footer a,
+.brand,
+button,
+.review,
+summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+header,
+footer {
+  width: min(100%, 1160px);
+  margin-inline: auto;
+  padding: 26px 0;
+}
+.brand {
+  width: min(240px, 58vw);
+}
+button,
+summary {
+  cursor: pointer;
+}
+button {
+  justify-content: center;
+}
+#language {
+  margin-left: auto;
+  border: 1px solid #ded6cc;
+  background: #fffdf9;
+  border-radius: 30px;
+  padding: 8px 16px;
+  font-weight: 600;
+}
+main {
+  text-align: center;
+  width: min(100%, 1000px);
+  margin: auto;
+  padding: 20px 0 70px;
+}
+.mascot {
+  width: 265px;
+  margin: 0 auto 20px;
+}
+h1 {
+  font-size: clamp(50px, 6vw, 82px);
+  font-weight: 750;
+  letter-spacing: -0.05em;
+  line-height: 1.05;
+}
+em {
+  color: #eb5a16;
+  font-style: normal;
+  position: relative;
+  white-space: nowrap;
+}
+em:after {
+  content: "";
+  position: absolute;
+  left: 2%;
+  width: 95%;
+  bottom: -12px;
+  height: 17px;
+  border-top: 5px solid #ffb52f;
+  border-radius: 50%;
+  transform: rotate(-2deg);
+}
+.intro {
+  font-size: 21px;
+  color: #695f56;
+  margin: 20px auto 42px;
+  line-height: 1.4;
+}
+section {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+article {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 26px 12px;
+  background: white;
+  border: 1px solid #e5ddd1;
+  border-radius: 22px;
+  padding: 24px;
+  box-shadow:
+    0 4px 0 #35210008,
+    0 10px 24px #60400005;
+}
+article:first-child {
+  border-color: #ff9c61;
+  box-shadow:
+    0 4px 0 #ffe2cc,
+    0 10px 24px #fa70000d;
+}
+h2 {
+  font-size: 27px;
+  font-weight: 700;
+  letter-spacing: -0.8px;
+}
+.qr {
+  margin-left: auto;
+  font-size: 14px;
+  gap: 5px;
+  color: #716b65;
+  padding: 8px;
+  font-weight: 600;
+  border-radius: 9px;
+}
+.review {
+  width: 100%;
+  border-radius: 12px;
+  justify-content: center;
+  background: #f6f4f0;
+  font-size: 18px;
+  font-weight: 650;
+  min-height: 52px;
+  transition: 0.18s;
+}
+article:first-child .review {
+  background: #fa681d;
+  color: #241507;
+}
+.review:hover,
+.qr:hover,
+#language:hover {
+  background: #ffe5cc;
+}
+article:first-child .review:hover {
+  background: #ff853f;
+}
+details {
+  margin: 38px auto 0;
+  max-width: 580px;
+  text-align: left;
+  font-size: 18px;
+}
+summary {
+  justify-content: center;
+  font-weight: 600;
+  list-style: none;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+details[open] summary svg:last-child {
+  transform: rotate(180deg);
+}
+ul {
+  margin: 18px 0;
+  padding-left: 25px;
+  list-style: disc;
+}
+footer {
+  border-top: 1px solid #e7ded1;
+  color: #6f655c;
+  font-size: 16px;
+  gap: 24px;
+}
+footer a:first-child {
+  margin-right: auto;
+  gap: 6px;
+}
+footer a:hover,
+summary:hover {
+  color: #b84910;
+}
+dialog {
+  margin: auto;
+  padding: 25px;
+  border-radius: 22px;
+  width: min(90%, 330px);
+  color: inherit;
+}
+dialog::backdrop {
+  background: #251f1b88;
+}
+dialog button {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  width: 40px;
+  height: 40px;
+  font-size: 30px;
+}
+dialog div {
+  margin-top: 14px;
+}
+:focus-visible {
+  outline: 3px solid #236aba;
+  outline-offset: 4px;
+}
+html[lang="bn"] h1 {
+  letter-spacing: 0;
+  font-size: clamp(34px, 4.7vw, 62px);
+  line-height: 1.4;
+}
+html[lang="bn"] em:after {
+  bottom: -18px;
+}
+@media (max-width: 990px) {
+  article {
+    padding: 16px;
+    gap: 18px 7px;
   }
-
-  a:focus-visible {
-    outline: 3px solid var(--color-sign);
-    outline-offset: 3px;
+  h2 {
+    font-size: 22px;
   }
-
-  .bg-sign a:focus-visible {
-    outline-color: white;
+  article > svg {
+    width: 32px;
+  }
+  footer {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  footer a:first-child {
+    margin: 0;
   }
 }
-
-/* The grooved boundary wall, with the raised step it has beside the gate. */
-.boundary-wall {
-  border-bottom: 1rem solid var(--color-plinth);
-  background: repeating-linear-gradient(#f0808a 0 1.4rem, #e9747f 1.4rem 1.55rem);
-  clip-path: polygon(0 2.5rem, 62% 2.5rem, 82% 0, 100% 0, 100% 100%, 0 100%);
+@media (max-width: 800px) {
+  header {
+    padding: 18px 0;
+  }
+  #language {
+    padding: 7px 10px;
+    gap: 5px;
+    font-size: 14px;
+  }
+  main {
+    max-width: 490px;
+    padding: 10px 0 38px;
+  }
+  .mascot {
+    width: 175px;
+    margin-bottom: 12px;
+  }
+  h1 {
+    font-size: clamp(40px, 12vw, 58px);
+    text-wrap: balance;
+  }
+  em:after {
+    border-width: 3px;
+    bottom: -7px;
+  }
+  .intro {
+    font-size: 17px;
+    margin: 14px auto 24px;
+    max-width: 360px;
+  }
+  section {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+  article {
+    flex-wrap: nowrap;
+    border-radius: 16px;
+    padding: 12px 14px;
+    position: relative;
+  }
+  article h2 {
+    font-size: 21px;
+  }
+  .qr {
+    order: 1;
+    margin-left: 5px;
+    z-index: 1;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 11px;
+    line-height: 1;
+  }
+  .review {
+    width: auto;
+    margin-left: auto;
+    font-size: 0;
+    gap: 0;
+    min-height: 40px;
+    min-width: 40px;
+  }
+  .review:before {
+    content: "Review";
+    font-size: 16px;
+    margin: 0 5px 0 11px;
+  }
+  html[lang="bn"] .review:before {
+    content: "রিভিউ";
+  }
+  .review:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  .review svg {
+    width: 16px;
+    margin-right: 10px;
+  }
+  details {
+    margin-top: 26px;
+    font-size: 16px;
+  }
+  footer {
+    gap: 10px 18px;
+    font-size: 14px;
+    text-align: center;
+  }
+  footer a:first-child {
+    width: 100%;
+    justify-content: center;
+  }
+}
+@media (max-width: 370px) {
+  article {
+    padding: 10px 7px;
+  }
+  .review:before {
+    display: none;
+  }
+  .review svg {
+    margin: 0;
+  }
 }

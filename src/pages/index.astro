@@ -1,14 +1,26 @@
----
+﻿---
 import { Font, Image, getImage } from "astro:assets";
 import "../styles/global.css";
 import QrCode from "../components/QrCode.astro";
 import academy from "../assets/academy.jpg";
-import icon from "../assets/icon.png";
+import logo from "../assets/logo-light.png";
 
-const google = "https://search.google.com/local/writereview?placeid=ChIJP-YyusWx-DkRhlxN9UuB6yo";
-const others = [
-  { name: "Justdial", action: "Write a Justdial review", url: "https://jsdl.in/DT-996LHDV3RQW_LBQR" },
-  { name: "Facebook", action: "Review us on Facebook", url: "https://www.facebook.com/learncomputeracademy/reviews" },
+const google =
+  "https://search.google.com/local/writereview?placeid=ChIJP-YyusWx-DkRhlxN9UuB6yo";
+import Platform from "../components/Platform.astro";
+const platforms = [
+  { name: "Google", url: google },
+  { name: "Justdial", url: "https://jsdl.in/DT-996LHDV3RQW_LBQR" },
+  {
+    name: "Facebook",
+    url: "https://www.facebook.com/learncomputeracademy/reviews",
+  },
+];
+const bengali = [
+  "আপনি কোন কোর্স করেছেন?",
+  "এখন কী করতে পারেন যা আগে পারতেন না?",
+  "কোথাও আটকে গেলে কেমন সাহায্য পেয়েছেন?",
+  "কোনও বন্ধু ভর্তি হতে চাইলে তাকে কী বলবেন?",
 ];
 const prompts = [
   "Which course did you take?",
@@ -18,8 +30,16 @@ const prompts = [
 ];
 
 const title = "Review Learn Computer Academy, Habra";
-const description = "Studied at Learn Computer Academy in Habra? Share your honest review on Google, Justdial or Facebook.";
-const share = await getImage({ src: academy, width: 1052, height: 552, fit: "cover", position: "bottom", format: "jpg" });
+const description =
+  "Studied at Learn Computer Academy in Habra? Share your honest review on Google, Justdial or Facebook.";
+const share = await getImage({
+  src: academy,
+  width: 1052,
+  height: 552,
+  fit: "cover",
+  position: "bottom",
+  format: "jpg",
+});
 ---
 
 <!doctype html>
@@ -29,7 +49,7 @@ const share = await getImage({ src: academy, width: 1052, height: 552, fit: "cov
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#62b6c9" />
+    <meta name="theme-color" content="#fffaf2" />
     <link rel="canonical" href={Astro.site} />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <meta property="og:type" content="website" />
@@ -41,80 +61,175 @@ const share = await getImage({ src: academy, width: 1052, height: 552, fit: "cov
     <Font cssVariable="--font-anek" preload />
   </head>
   <body>
-    <main class="mx-auto grid max-w-6xl gap-x-14 gap-y-8 px-5 pt-6 pb-16 lg:grid-cols-[5fr_7fr] lg:pt-12">
-      <header>
-        <a href="https://learncomputer.in/" class="inline-flex items-center gap-3 text-xl leading-tight font-semibold">
-          <Image src={icon} alt="" width={52} height={52} densities={[1, 2]} loading="eager" />
-          Learn Computer Academy
-        </a>
-        <h1 class="mt-6 text-5xl leading-[0.95] font-extrabold tracking-tight text-balance lg:mt-14 lg:text-7xl">
-          How were your classes with us?
-        </h1>
-        <p class="mt-4 max-w-md text-xl leading-snug lg:mt-6">
-          Your honest review helps the next student in Habra decide where to learn.
-        </p>
-      </header>
-
-      <section aria-label="Choose where to leave your review" class="grid content-start gap-4 md:grid-cols-2 lg:row-span-2">
-        <div class="bg-sign p-5 text-white md:col-span-2 md:flex md:items-center md:gap-8 md:p-8">
-          <QrCode url={google} label="QR code for writing a Google review" class="hidden w-52 shrink-0 md:block" />
-          <div class="grow">
-            <h2 class="text-4xl leading-none font-bold md:text-5xl">Google</h2>
-            <p class="mt-2 text-lg leading-snug md:mt-3">If you only have time for one, choose this.</p>
-            <p class="mt-1 hidden text-lg leading-snug md:block">Scan the code with your phone, or write it here.</p>
-            <a
-              href={google}
-              target="_blank"
-              rel="noopener"
-              class="mt-4 block bg-marigold px-5 py-4 text-center text-xl leading-tight font-bold text-sign hover:bg-white active:translate-y-px md:mt-6"
+    <header>
+      <a class="brand" href="https://learncomputer.in/">
+        <Image
+          src={logo}
+          alt="Learn Computer Academy"
+          width={240}
+          height={42}
+          densities={[1, 2]}
+          loading="eager"
+        />
+      </a>
+      <button id="language">
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+        >
+          <circle cx="12" cy="12" r="10" />
+          <ellipse cx="12" cy="12" rx="4" ry="10" />
+          <path d="M2 12h20" />
+        </svg>
+        <span lang="bn">বাংলা</span>
+        <span lang="en">English</span>
+      </button>
+    </header>
+    <main>
+      <img class="mascot" src="/star.svg" alt="" width="300" height="160" />
+      <h1>
+        <span lang="en">
+          How was your <em>experience?</em>
+        </span>
+        <span lang="bn">
+          আপনার অভিজ্ঞতা <em>কেমন ছিল?</em>
+        </span>
+      </h1>
+      <p class="intro">
+        <span lang="en">
+          Your honest review helps future students in Habra choose where to
+          learn.
+        </span>
+        <span lang="bn">
+          আপনার সৎ মতামত হাবড়ার নতুন শিক্ষার্থীদের সিদ্ধান্ত নিতে সাহায্য করবে।
+        </span>
+      </p>
+      <section aria-label="Review platforms">
+        {platforms.map(({ name, url }) => (
+          <article>
+            <Platform name={name} />
+            <h2>{name}</h2>
+            <button
+              class="qr"
+              aria-label={name + " QR"}
+              title={name + " QR"}
+              aria-haspopup="dialog"
             >
-              Write a Google review
-            </a>
-          </div>
-        </div>
-
-        {
-          others.map(({ name, action, url }) => (
-            <div class="bg-white md:p-6">
-              <h2 class="hidden text-3xl leading-none font-bold md:block">{name}</h2>
-              <QrCode url={url} label={`QR code for ${name}`} class="mt-3 -ml-2 hidden w-36 md:block" />
-              <a
-                href={url}
-                target="_blank"
-                rel="noopener"
-                class="block border-2 border-sign px-4 py-4 text-center text-lg leading-tight font-bold hover:bg-sign hover:text-white active:translate-y-px md:mt-3"
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
               >
-                {action}
-              </a>
-            </div>
-          ))
-        }
+                <path d="M2 2h6v6H2zM12 2h6v6h-6zM2 12h6v6H2zM11 12h3v3h-3m6-4v3h2m-5 4h4v-2" />
+              </svg>
+              QR
+            </button>
+            <a class="review" href={url} target="_blank" rel="noopener">
+              <span lang="en">Review on {name}</span>
+              <span lang="bn">{name}-এ রিভিউ দিন</span>
+              <svg
+                width="19"
+                height="19"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M5 19 19 5M5 5h14v14" />
+              </svg>
+            </a>
+            <dialog aria-label={name + " QR"}>
+              <form method="dialog">
+                <button aria-label="Close">×</button>
+              </form>
+              <h2>{name}</h2>
+              <span lang="en">Scan to leave a review</span>
+              <span lang="bn">রিভিউ দিতে স্ক্যান করুন</span>
+              <QrCode url={url} label={name + " QR"} />
+            </dialog>
+          </article>
+        ))}
       </section>
-
-      <section class="mt-4 lg:mt-0">
-        <h2 class="text-3xl leading-tight font-bold">Not sure what to write?</h2>
-        <ul class="mt-3 list-disc space-y-1.5 pl-5 text-xl leading-snug">
-          {prompts.map((prompt) => <li>{prompt}</li>)}
+      <details>
+        <summary>
+          <svg
+            width="23"
+            height="23"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            fill="#ffcf48"
+          >
+            <path d="M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9ZM9 20h6m-5 3h4" />
+          </svg>
+          <span lang="en">Not sure what to write?</span>
+          <span lang="bn">কী লিখবেন ভাবছেন?</span>
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="m5 8 5 5 5-5" />
+          </svg>
+        </summary>
+        <ul>
+          {prompts.map((prompt, i) => (
+            <li>
+              <span lang="en">{prompt}</span>
+              <span lang="bn">{bengali[i]}</span>
+            </li>
+          ))}
         </ul>
-        <p class="mt-4 max-w-md">Good or bad, say it in your own words. English and Bengali are both fine.</p>
-      </section>
+        <p lang="en">
+          Good or bad, share it in your own words. English and Bengali are both
+          welcome.
+        </p>
+        <p lang="bn">
+          ভালো বা খারাপ, নিজের ভাষায় লিখুন। বাংলা বা ইংরেজি দুটোই চলবে।
+        </p>
+      </details>
     </main>
-
-    <Image
-      src={academy}
-      alt="The teal Learn Computer Academy building on Khudiram Basu Road, with its signboard beside the entrance"
-      widths={[480, 800, 1052]}
-      quality={60}
-      sizes="(min-width: 1112px) 1112px, 100vw"
-      class="mx-auto block aspect-[4/3] w-full max-w-[69.5rem] object-cover object-[50%_75%] md:aspect-[2/1]"
-    />
-
-    <footer class="boundary-wall relative -mt-10 px-5 pt-20 pb-10">
-      <address class="mx-auto flex max-w-[69.5rem] flex-col gap-x-12 gap-y-2 font-medium not-italic md:flex-row md:justify-between">
-        <span>Khudiram Basu Road, Saptapalli More, Habra</span>
-        <a href="tel:+918918560266" class="underline underline-offset-4">+91 8918 560 266</a>
-        <a href="https://learncomputer.in/" class="underline underline-offset-4">learncomputer.in</a>
-      </address>
+    <footer>
+      <a href="https://www.google.com/maps/search/?api=1&query=Learn+Computer+Academy+Habra&query_place_id=ChIJP-YyusWx-DkRhlxN9UuB6yo">
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+        >
+          <path d="M20 10q0 5-8 12-8-7-8-12a8 8 0 1 1 16 0Z" />
+          <circle cx="12" cy="10" r="3" />
+        </svg>
+        Khudiram Basu Road, Saptapalli More, Habra
+      </a>
+      <a href="tel:+918918560266">+91 8918 560 266</a>
+      <a href="https://learncomputer.in/">learncomputer.in ↗</a>
     </footer>
+    <script>
+      document.querySelectorAll(".qr").forEach((button) => {
+        button.addEventListener("click", () =>
+          button.parentElement?.querySelector("dialog")?.showModal(),
+        );
+      });
+      document.querySelector("#language")?.addEventListener("click", () => {
+        const page = document.documentElement;
+        page.lang = page.lang === "en" ? "bn" : "en";
+      });
+    </script>
   </body>
 </html>
